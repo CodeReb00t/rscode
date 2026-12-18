@@ -1,7 +1,10 @@
-import { afterEach, expect, test } from 'bun:test';
+import { afterEach, expect, setDefaultTimeout, test } from 'bun:test';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
+
+// As port/tools/linux/deb.test.ts: on Windows bash, jq and the fake tools start slowly, and a run can take over bun's 5 s default.
+setDefaultTimeout(30_000);
 
 const dirs: string[] = [];
 afterEach(() => {
